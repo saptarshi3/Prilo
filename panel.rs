@@ -105,7 +105,7 @@ unsafe extern "system" fn hint(h:H,m:u32,w:usize,l:H,_:usize,_:usize)->H{
             let mut area=Rect{left:5,top:0,right:0,bottom:0};
             GetClientRect(h,&mut area);
             area.left=5;
-            DrawTextW(dc,wide("Search Prilo").as_ptr(),-1,&mut area,0x820);
+            DrawTextW(dc,wide("Search").as_ptr(),-1,&mut area,0x820);
             SelectObject(dc,old);
             ReleaseDC(h,dc);
             ShowCaret(h);

@@ -119,7 +119,7 @@ Prilo does not read clipboard history. Copying an answer replaces the current cl
 
 Prilo uses Windows Shell to open results. Local file associations and shortcuts can execute programs. The optional sign-in setting changes the current user's Run registry entry. The portable EXE is unsigned. Compare its SHA-256 digest with the release checksum before running it. A checksum verifies file integrity, not publisher identity.
 
-## License and credits
+## License
 
-Prilo is distributed under the [MIT License](LICENSE). The bilingual Windows catalog adapts material from [Spotlight for Windows](https://github.com/mondieuu/spotlight-for-windows). The original copyright and permission notice are included in the license.
+Prilo is distributed under the [MIT License](LICENSE).
 

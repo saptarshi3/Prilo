@@ -6,11 +6,13 @@ Prism is a portable **Windows x64 desktop search tool** written in Rust. Press *
 
 **[Download Prism.exe](https://github.com/saptarshi3/Prism/releases/latest/download/Prism.exe)**  ·  [All releases](https://github.com/saptarshi3/Prism/releases)  ·  [Keyboard shortcuts](#keyboard-shortcuts)  ·  [Build from source](#build-from-source)
 
+**Project status:** Prism is a personal, experimental Windows launcher. The v0.1.2 feature set is frozen. The software is supplied as is under the [MIT license](LICENSE). Only open files and shortcuts you trust, especially on removable drives. A single click can run an executable.
+
 ## Get started
 
 1. Open **Releases** and download **Prism.exe** under **Assets**. The portable ZIP also includes the license. If you choose the ZIP, extract it first.
 2. Save the executable in a permanent folder, such as a Prism folder under Documents. Double-click it. The release is unsigned. You can verify the file against the published checksum before running it.
-3. Type **display**, highlight **Display**, and press **Enter**. Windows opens its display settings.
+3. Type **display**, single-click **Display**, or select it with the arrow keys and press **Enter**. Windows opens its display settings.
 4. Bring Prism back with **Alt + Space**. Type **>** and choose **Launch at sign-in** if you want it available after every restart.
 
 <p align="center"><img src="assets/search.png" width="720" alt="Prism displaying Windows settings, Display Color Calibration and a web search for display"></p>
@@ -51,6 +53,8 @@ Windows packaged apps are discovered at startup using the built-in Windows Power
 | Range across 30 observed changes | 95–153 ms |
 
 Run `./benchmark.ps1` in PowerShell after building with `./release.ps1`. It starts five fresh processes, waits for each scan to finish, samples memory after 600 ms, then submits eight queries per run. The timing includes the 90 ms typing delay and polling overhead. Only queries that changed the result count are timed. This measures a list update, not time to launch an app or finish rendering. The RAM figure excludes the temporary PowerShell process used during app discovery and does not represent peak use. Results depend on the machine, drives, filesystem cache and background activity.
+
+Single-click a result to open it or copy an answer. Clicking a section heading or dragging between rows cancels the click.
 
 ## Keyboard shortcuts
 
@@ -97,6 +101,12 @@ The script compiles the release, embeds the multi-resolution Windows icon, and w
 ```powershell
 Get-FileHash .\Prism.exe -Algorithm SHA256
 ```
+
+## Security and local data
+
+Prism does not read clipboard history. Copying an answer replaces the current clipboard contents. Windows clipboard history or sync may retain that answer. Prism stores launch counts with hashed identifiers in `%LOCALAPPDATA%\Prism\launches.tsv`. Hashes are not encryption. A selected web search or URL opens in your browser and shares its contents with that site.
+
+Prism uses Windows Shell to open results. Local file associations and shortcuts can execute programs. The optional sign-in setting changes the current user's Run registry entry. The portable EXE is unsigned. Compare its SHA-256 digest with the release checksum before running it. A checksum verifies file integrity, not publisher identity.
 
 ## License and credits
 

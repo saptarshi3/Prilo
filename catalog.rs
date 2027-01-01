@@ -20,9 +20,7 @@ pub fn lookup(input:&str)->Vec<(String,String)> {
     let root=PathBuf::from(std::env::var_os("SystemRoot").unwrap_or_default());
     for line in include_str!("catalog.tsv").lines(){
         let mut fields=line.split('\t');
-        let tr=fields.next().unwrap();
-        let en=fields.next().unwrap();
-        let target=fields.next().unwrap();
+        let (Some(tr),Some(en),Some(target))=(fields.next(),fields.next(),fields.next()) else {continue};
         let keywords=fields.next().unwrap_or("");
         let names=fold(&format!("{en} {tr} {keywords} {target}"));
         let rank=if fold(en)==q || fold(tr)==q {0}

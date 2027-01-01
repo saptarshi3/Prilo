@@ -55,8 +55,8 @@ unsafe extern "system" fn window(h:H,m:u32,w:usize,l:H)->H {
     match m {
         15 => {frame(h);return 0;}
         5 => {shape(h);InvalidateRect(h,std::ptr::null(),0);return 0;}
-        0x2c if w==2 => { *((l as *mut u32).add(4))=56; return 1;}
-        0x2b if w==5 => {
+        0x2c if w==2 && l!=0 => { *((l as *mut u32).add(4))=56; return 1;}
+        0x2b if w==5 && l!=0 => {
             let d=&*(l as *const DrawItem);
             THEME.with(|t|{
                 FillRect(d.dc,&d.rect,t.brush);
@@ -74,13 +74,13 @@ unsafe extern "system" fn window(h:H,m:u32,w:usize,l:H)->H {
             SetBkColor(w as H,theme.surface);
             theme.brush
         }),
-        0x2b if w==2 => {
+        0x2b if w==2 && l!=0 => {
             THEME.with(|theme|theme.draw(&*(l as *const DrawItem)));
             return 1;
         }
         2 => PostQuitMessage(0),
         // Child WM_COMMAND notifications are delivered synchronously, outside GetMessage.
-        0x111 if w==3 || w==0x20002 => {PostMessageW(h,0x8001,w,l);}
+        0x111 if w==3 => {PostMessageW(h,0x8001,w,l);}
         0x111 if w>>16==0x300 => {InvalidateRect(l,std::ptr::null(),1);SetTimer(h,1,90,0);}
         6 if w&65535==0 => {ShowWindow(h,0);}
         _ => return DefWindowProcW(h,m,w,l),
@@ -134,6 +134,7 @@ pub fn run(search:fn(&str)->Vec<(String,String)>) {
         SendMessageW(status,12,0,wide("").as_ptr() as H);
     };
     update(0);
+    let mut pressed:Option<crate::Row>=None;
     while GetMessageW(&mut msg,0,0,0)>0 {
         if msg.id==0x113 && msg.w==4 {pointer.poll();continue;}
         let completed=msg.id==0x113 && msg.w==3;
@@ -203,7 +204,21 @@ pub fn run(search:fn(&str)->Vec<(String,String)>) {
             }
             if !enter && !navigate {continue;}
         }
-        if enter || (msg.id==0x8001 && msg.w==0x20002) {
+        // Activate on release only when both ends of the click hit the same result.
+        // Native selection changes also occur during keyboard navigation and dragging.
+        if msg.hwnd==list && matches!(msg.id,0x201|0x203){
+            pressed=hit_row(list,msg.l,&rows).cloned();
+        }
+        let click=if msg.id==0x202 {
+            let down=pressed.take();
+            if msg.hwnd==list {
+                DispatchMessageW(&msg);
+                update(rows.len());
+                down.is_some() && down.as_ref()==hit_row(list,msg.l,&rows)
+                    && down.as_ref()==rows.get(SendMessageW(list,0x188,0,0) as usize)
+            }else{false}
+        }else{false};
+        if enter || click {
             let index=SendMessageW(list,0x188,0,0) as usize;
             if let Some((title,path))=rows.get(index){
                 if path=="pref:quit" {break;}
@@ -246,9 +261,10 @@ pub fn run(search:fn(&str)->Vec<(String,String)>) {
                 _=>{}
             }
         }
+        if msg.hwnd==list && msg.id==0x202 {continue;}
         TranslateMessage(&msg);
         DispatchMessageW(&msg);
-        if msg.hwnd==list && msg.id==0x202 {update(rows.len());}
+
     }
     for font in fonts {DeleteObject(font);}
  }
@@ -427,3 +443,15 @@ impl Drop for Theme {
 
 
 
+
+unsafe fn hit_row<'a>(list:H,point:H,rows:&'a [crate::Row])->Option<&'a crate::Row>{
+    let hit=SendMessageW(list,0x1a9,0,point);
+    if hit>>16!=0{return None;}
+    let index=hit as usize;
+    let row=rows.get(index)?;
+    let mut bounds:Rect=std::mem::zeroed();
+    if SendMessageW(list,0x198,index,&mut bounds as *mut Rect as H)<0{return None;}
+    let y=(point>>16) as i16 as i32;
+    // The optional 32-pixel section heading belongs to the item's layout.
+    (y>=bounds.bottom-56 && y<bounds.bottom).then_some(row)
+}

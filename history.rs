@@ -26,7 +26,7 @@ fn id(path:&str)->u64{
 pub fn record(path:&str){
     if !crate::index::is_app(path) || path.contains("://"){return;}
     let Some(file)=location() else{return};
-    let mut map=HISTORY.lock().unwrap();
+    let mut map=HISTORY.lock().unwrap_or_else(|e|e.into_inner());
     if map.len()>=512 && !map.contains_key(&id(path)){
         if let Some(key)=map.iter().min_by_key(|(_,n)|**n).map(|(&key,_)|key){map.remove(&key);}
     }
@@ -39,7 +39,7 @@ pub fn record(path:&str){
     }
 }
 pub fn rank(q:&str,apps:&mut [crate::Row]){
-    let map=HISTORY.lock().unwrap();
+    let map=HISTORY.lock().unwrap_or_else(|e|e.into_inner());
     let query=q.to_lowercase();
     apps.sort_by_cached_key(|(name,path)|{
         let title=name.to_lowercase();

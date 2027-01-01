@@ -16,7 +16,7 @@ static INDEX: RwLock<Index> = RwLock::new(Index { names: String::new(), rows: Ve
 static START: Once = Once::new();
 static READY: AtomicBool = AtomicBool::new(false);
 pub fn ready() -> bool { READY.load(Ordering::Acquire) }
-pub fn count() -> usize { INDEX.read().unwrap().rows.iter().filter(|row| row.parent != ROOT).count() }
+pub fn count() -> usize { INDEX.read().unwrap_or_else(|e|e.into_inner()).rows.iter().filter(|row| row.parent != ROOT).count() }
 const ROOT: u32 = u32::MAX;
 
 pub fn is_app(path: &str) -> bool {
@@ -181,7 +181,7 @@ pub fn start() {
                     next.scan(path, id, *programs,&[]);
                 }
                 if !ready() {
-                    let mut live = INDEX.write().unwrap();
+                    let mut live = INDEX.write().unwrap_or_else(|e|e.into_inner());
                     live.names.clone_from(&next.names);
                     live.rows.clone_from(&next.rows);
                 }
@@ -193,7 +193,7 @@ pub fn start() {
                     let id=next.push(&path.to_string_lossy(),ROOT,false);
                     next.scan(&path,id,false,&skip);
                 }
-                *INDEX.write().unwrap() = next;
+                *INDEX.write().unwrap_or_else(|e|e.into_inner()) = next;
                 READY.store(true, Ordering::Release);
                 #[cfg(windows)]
                 watcher.wait();
@@ -209,7 +209,7 @@ pub fn filtered(q:&str,accept:impl Fn(&str)->bool)->Vec<(String,String)> {
     let query = q.trim().to_lowercase();
 
     let words: Vec<_> = query.split_whitespace().collect();
-    let index = INDEX.read().unwrap();
+    let index = INDEX.read().unwrap_or_else(|e|e.into_inner());
     let mut best = std::collections::BinaryHeap::new();
     let mut lower = String::new();
     for (i, row) in index.rows.iter().enumerate() {

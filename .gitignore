@@ -11,3 +11,8 @@ scan-*.txt
 Thumbs.db
 Desktop.ini
 .env
+.env.*
+*.pem
+*.pfx
+*.key
+*.p12

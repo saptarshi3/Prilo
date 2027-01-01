@@ -1,0 +1,125 @@
+Aygıt Yöneticisi	Device Manager	devmgmt.msc	donanım sürücü driver hardware aygit
+Disk Yönetimi	Disk Management	diskmgmt.msc	bölüm partition biçimlendir format sürücü harfi
+Bilgisayar Yönetimi	Computer Management	compmgmt.msc	
+Olay Görüntüleyicisi	Event Viewer	eventvwr.msc	günlük log hata error
+Hizmetler	Services	services.msc	servis service
+Görev Zamanlayıcı	Task Scheduler	taskschd.msc	zamanlanmış görev scheduled task
+Yerel Grup İlkesi Düzenleyicisi	Local Group Policy Editor	gpedit.msc	gpedit group policy grup ilkesi
+Yerel Güvenlik İlkesi	Local Security Policy	secpol.msc	secpol
+Yerel Kullanıcılar ve Gruplar	Local Users and Groups	lusrmgr.msc	lusrmgr
+Performans İzleyicisi	Performance Monitor	perfmon.msc	perfmon
+Sertifika Yöneticisi	Certificate Manager	certmgr.msc	certmgr sertifika certificate
+Yazdırma Yönetimi	Print Management	printmanagement.msc	
+Kayıt Defteri Düzenleyicisi	Registry Editor	regedit.exe	regedit kayıt defteri registry
+Görev Yöneticisi	Task Manager	taskmgr.exe	taskmgr işlem process uygulama kapat
+Kaynak İzleyicisi	Resource Monitor	resmon.exe	resmon
+Sistem Bilgisi	System Information	msinfo32.exe	msinfo32 donanım bilgisi specs
+Sistem Yapılandırması	System Configuration	msconfig.exe	msconfig
+Komut İstemi	Command Prompt	cmd.exe	cmd konsol console
+Windows PowerShell	Windows PowerShell	powershell.exe	powershell ps
+Terminal	Windows Terminal	wt.exe	wt konsol console
+Denetim Masası	Control Panel	control.exe	control panel
+Programlar ve Özellikler	Programs and Features	appwiz.cpl	program kaldır uninstall
+Ağ Bağlantıları	Network Connections	ncpa.cpl	ncpa adaptör adapter ethernet
+Güç Seçenekleri	Power Options	powercfg.cpl	güç planı power plan
+Ses Aygıtları	Sound Devices	mmsys.cpl	hoparlör speaker mikrofon microphone kayıt playback
+Fare Özellikleri	Mouse Properties	main.cpl	imleç cursor pointer
+Sistem Özellikleri	System Properties	sysdm.cpl	bilgisayar adı computer name
+Gelişmiş Sistem Ayarları	Advanced System Settings	SystemPropertiesAdvanced.exe	sanal bellek virtual memory performans
+Tarih ve Saat	Date and Time	timedate.cpl	saat dilimi time zone
+Bölge	Region	intl.cpl	biçim format bölgesel regional
+İnternet Seçenekleri	Internet Options	inetcpl.cpl	internet properties
+Windows Defender Güvenlik Duvarı	Windows Defender Firewall	firewall.cpl	güvenlik duvarı firewall
+Kullanıcı Hesapları	User Accounts	netplwiz.exe	netplwiz kullanıcı user
+Disk Temizleme	Disk Cleanup	cleanmgr.exe	cleanmgr temizle clean
+Sürücüleri Birleştir ve İyileştir	Defragment and Optimize Drives	dfrgui.exe	defrag birleştir optimize
+Sistem Geri Yükleme	System Restore	rstrui.exe	geri yükleme noktası restore point
+Kurtarma Sürücüsü	Recovery Drive	RecoveryDrive.exe	
+Ekran Klavyesi	On-Screen Keyboard	osk.exe	osk
+Büyüteç	Magnifier	magnify.exe	yakınlaştır zoom
+Ekran Okuyucusu	Narrator	narrator.exe	
+Karakter Eşlem	Character Map	charmap.exe	charmap sembol symbol
+Uzak Masaüstü Bağlantısı	Remote Desktop Connection	mstsc.exe	mstsc rdp uzak masaüstü remote desktop
+Windows Bellek Tanılama	Windows Memory Diagnostic	MdSched.exe	ram bellek testi memory test
+DirectX Tanılama Aracı	DirectX Diagnostic Tool	dxdiag.exe	dxdiag ekran kartı graphics
+Ses Düzeyi Karıştırıcısı	Volume Mixer	sndvol.exe	sndvol ses seviyesi volume
+Ekran Renk Kalibrasyonu	Display Color Calibration	dccw.exe	dccw
+ODBC Veri Kaynakları	ODBC Data Sources	odbcad32.exe	odbc
+Windows Özellikleri	Windows Features	optionalfeatures.exe	özellik aç kapat turn windows features on off hyper-v
+Not Defteri	Notepad	notepad.exe	metin text
+Hesap Makinesi	Calculator	calc.exe	calc hesapla
+Paint	Paint	mspaint.exe	çizim draw resim
+Ekran Alıntısı Aracı	Snipping Tool	snippingtool.exe	ekran görüntüsü screenshot kırp snip
+Dosya Gezgini	File Explorer	explorer.exe	explorer dosyalar files klasör
+Bu Bilgisayar	This PC	shell:MyComputerFolder	bilgisayarım my computer diskler drives
+Geri Dönüşüm Kutusu	Recycle Bin	shell:RecycleBinFolder	çöp kutusu trash silinenler
+İndirilenler	Downloads	shell:Downloads	
+Belgeler	Documents	shell:Personal	dökümanlar
+Masaüstü	Desktop	shell:Desktop	
+Resimler	Pictures	shell:My Pictures	fotoğraflar
+Müzik	Music	shell:My Music	
+Videolar	Videos	shell:My Video	
+Başlangıç Klasörü	Startup Folder	shell:Startup	otomatik başlat autostart
+AppData Klasörü	AppData Folder	shell:AppData	roaming
+Yazı Tipleri	Fonts	shell:Fonts	font
+Ağ	Network	shell:NetworkPlacesFolder	paylaşım share
+Ayarlar	Settings	ms-settings:	settings ayar
+Sistem	System	ms-settings:system	
+Ekran	Display	ms-settings:display	çözünürlük resolution parlaklık brightness ölçek scale monitör
+Ses Ayarları	Sound Settings	ms-settings:sound	ses sound hoparlör speaker
+Bildirimler	Notifications	ms-settings:notifications	
+Rahatsız Etmeyin	Do Not Disturb	ms-settings:notifications	odaklanma focus sessiz
+Güç ve Pil	Power & Battery	ms-settings:powersleep	pil batarya battery uyku sleep enerji
+Depolama	Storage	ms-settings:storagesense	disk alanı storage sense yer aç
+Pano	Clipboard	ms-settings:clipboard	kopyala yapıştır geçmiş history
+Çoklu Görev	Multitasking	ms-settings:multitasking	snap pencere window
+Etkinleştirme	Activation	ms-settings:activation	lisans license ürün anahtarı product key
+Kurtarma	Recovery	ms-settings:recovery	sıfırla reset
+Hakkında	About	ms-settings:about	sistem bilgisi pc adı cihaz özellikleri specs
+Geliştiriciler İçin	For Developers	ms-settings:developers	geliştirici modu developer mode
+Bluetooth ve Cihazlar	Bluetooth & Devices	ms-settings:bluetooth	bluetooth eşleştir pair kulaklık headphones
+Yazıcılar ve Tarayıcılar	Printers & Scanners	ms-settings:printers	yazıcı printer tarayıcı scanner
+Fare Ayarları	Mouse Settings	ms-settings:mousetouchpad	fare mouse
+Dokunmatik Yüzey	Touchpad	ms-settings:devices-touchpad	touchpad
+Otomatik Kullan	AutoPlay	ms-settings:autoplay	autoplay usb
+Ağ ve İnternet	Network & Internet	ms-settings:network	internet ağ network
+Wi-Fi	Wi-Fi	ms-settings:network-wifi	kablosuz wireless wifi
+Ethernet	Ethernet	ms-settings:network-ethernet	kablolu wired
+VPN	VPN	ms-settings:network-vpn	
+Proxy	Proxy	ms-settings:network-proxy	vekil sunucu
+Mobil Etkin Nokta	Mobile Hotspot	ms-settings:network-mobilehotspot	hotspot paylaş
+Uçak Modu	Airplane Mode	ms-settings:network-airplanemode	uçuş flight
+Kişiselleştirme	Personalization	ms-settings:personalization	
+Arka Plan	Background	ms-settings:personalization-background	duvar kağıdı wallpaper
+Renkler	Colors	ms-settings:colors	karanlık mod dark mode açık mod light mode vurgu accent
+Temalar	Themes	ms-settings:themes	tema theme
+Kilit Ekranı	Lock Screen	ms-settings:lockscreen	
+Başlat Menüsü	Start Menu	ms-settings:personalization-start	başlat start
+Görev Çubuğu	Taskbar	ms-settings:taskbar	taskbar
+Gece Işığı	Night Light	ms-settings:nightlight	mavi ışık blue light
+Yüklü Uygulamalar	Installed Apps	ms-settings:appsfeatures	uygulama kaldır uninstall apps features
+Varsayılan Uygulamalar	Default Apps	ms-settings:defaultapps	varsayılan tarayıcı default browser
+Başlangıç Uygulamaları	Startup Apps	ms-settings:startupapps	açılışta başlayan startup
+İsteğe Bağlı Özellikler	Optional Features	ms-settings:optionalfeatures	
+Hesaplar	Accounts	ms-settings:accounts	hesap account microsoft hesabı
+Bilgileriniz	Your Info	ms-settings:yourinfo	profil profile
+Oturum Açma Seçenekleri	Sign-in Options	ms-settings:signinoptions	şifre parola password pin windows hello yüz face parmak izi fingerprint
+E-posta ve Hesaplar	Email & Accounts	ms-settings:emailandaccounts	e-posta email
+Aile	Family	ms-settings:family-group	ebeveyn parental
+Tarih ve Saat Ayarları	Date & Time Settings	ms-settings:dateandtime	saat dilimi time zone
+Dil ve Bölge	Language & Region	ms-settings:regionlanguage	dil language bölge region
+Klavye	Keyboard	ms-settings:keyboard	giriş dili input
+Yazma	Typing	ms-settings:typing	otomatik düzelt autocorrect
+Konuşma	Speech	ms-settings:speech	ses tanıma speech recognition
+Oyun Modu	Game Mode	ms-settings:gaming-gamemode	oyun game
+Xbox Game Bar	Xbox Game Bar	ms-settings:gaming-gamebar	game bar kayıt record
+Erişilebilirlik	Accessibility	ms-settings:easeofaccess	erişim kolaylığı ease of access
+Metin Boyutu	Text Size	ms-settings:easeofaccess-display	yazı boyutu font size büyüt
+Altyazılar	Captions	ms-settings:easeofaccess-closedcaptioning	altyazı subtitles
+Gizlilik ve Güvenlik	Privacy & Security	ms-settings:privacy	gizlilik privacy izinler permissions
+Konum	Location	ms-settings:privacy-location	gps konum servisleri location services
+Kamera İzinleri	Camera Privacy	ms-settings:privacy-webcam	kamera webcam
+Mikrofon İzinleri	Microphone Privacy	ms-settings:privacy-microphone	mikrofon microphone
+Cihazımı Bul	Find My Device	ms-settings:findmydevice	kayıp lost
+Windows Update	Windows Update	ms-settings:windowsupdate	güncelleme update güncelleştirme
+Windows Güvenliği	Windows Security	windowsdefender:	antivirüs antivirus defender virüs virus tehdit threat

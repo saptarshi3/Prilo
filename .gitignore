@@ -1,0 +1,13 @@
+/target/
+/dist/
+*.exe
+*.zip
+*.pdb
+*.log
+scan-*.txt
+*.csv
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.env

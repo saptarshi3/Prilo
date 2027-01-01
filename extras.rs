@@ -68,7 +68,7 @@ pub fn search(q: &str) -> Vec<(String, String)> {
             if rows.len() == 5 { break; }
         }
     }
-    let engine = std::env::var("PRISM_ENGINE").unwrap_or_default();
+    let engine = std::env::var("PRILO_ENGINE").unwrap_or_default();
     let (_name, base) = match engine.to_ascii_lowercase().as_str() {
         "bing" => ("Bing", "https://www.bing.com/search?q="),
         "duckduckgo" | "ddg" => ("DuckDuckGo", "https://duckduckgo.com/?q="),

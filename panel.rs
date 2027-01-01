@@ -39,7 +39,7 @@ fn description<'a>(title:&str,path:&'a str)->String{
             format!("{engine} · opens in your default browser")
         }else{path.to_string()};
     }
-    if path.starts_with("pref:"){return "Prism settings".into();}
+    if path.starts_with("pref:"){return "Prilo settings".into();}
     if path.is_empty(){return "Enter to copy".into();}
     if let Some(alias)=include_str!("catalog.tsv").lines().find_map(|line|{
         let mut f=line.split('\t');
@@ -105,7 +105,7 @@ unsafe extern "system" fn hint(h:H,m:u32,w:usize,l:H,_:usize,_:usize)->H{
             let mut area=Rect{left:5,top:0,right:0,bottom:0};
             GetClientRect(h,&mut area);
             area.left=5;
-            DrawTextW(dc,wide("Search Prism").as_ptr(),-1,&mut area,0x820);
+            DrawTextW(dc,wide("Search Prilo").as_ptr(),-1,&mut area,0x820);
             SelectObject(dc,old);
             ReleaseDC(h,dc);
             ShowCaret(h);

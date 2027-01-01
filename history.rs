@@ -3,7 +3,7 @@ use std::sync::{Mutex,LazyLock};
 use std::path::PathBuf;
 
 fn location()->Option<PathBuf>{
-    Some(PathBuf::from(std::env::var_os("LOCALAPPDATA")?).join("Prism").join("launches.tsv"))
+    Some(PathBuf::from(std::env::var_os("LOCALAPPDATA")?).join("Prilo").join("launches.tsv"))
 }
 static HISTORY:LazyLock<Mutex<HashMap<u64,u32>>>=LazyLock::new(||{
     let mut map=HashMap::new();

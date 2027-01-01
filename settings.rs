@@ -3,7 +3,7 @@ use std::os::windows::ffi::OsStrExt;
 
 const USER: isize = 0x80000001u32 as i32 as isize;
 const RUN: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
-const NAME: &str = "Prism";
+const NAME: &str = "Prilo";
 const REG_SZ: u32 = 1;
 const FILE_NOT_FOUND: i32 = 2;
 
@@ -51,7 +51,7 @@ pub fn apply(value: &str) -> bool {
 
 #[test]
 fn startup_command_quotes_spaces_and_unicode() {
-    let path = std::path::Path::new(r"C:\Apps 你好\Prism.exe");
+    let path = std::path::Path::new(r"C:\Apps 你好\Prilo.exe");
     let command = quoted(path);
     assert_eq!(command.last(), Some(&0));
     assert_eq!(String::from_utf16_lossy(&command[..command.len()-1]), format!("\"{}\"", path.display()));

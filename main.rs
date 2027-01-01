@@ -15,7 +15,7 @@ type Row=(String,String);
 fn search(query:&str)->Vec<Row>{
     let q=query.trim();
     if q.is_empty(){return vec![];}
-    if q.eq_ignore_ascii_case("prism settings") || q.starts_with('>'){
+    if q.eq_ignore_ascii_case("prilo settings") || q.starts_with('>'){
         return preferences::options(q.strip_prefix('>').unwrap_or("").trim().to_lowercase().as_str());
     }
     if let Some(answer)=converter::convert(q){return vec![(answer,String::new())];}
@@ -64,6 +64,16 @@ fn main(){
                 writeln!(file,"{} entries in {} ms",index::count(),start.elapsed().as_millis())
             });
         });
+    }
+    // Preserve preferences from a previous installation without overwriting Prilo data.
+    if let Some(base)=std::env::var_os("LOCALAPPDATA"){
+        let base=std::path::PathBuf::from(base);
+        let dest=base.join("Prilo");
+        if !dest.exists() && base.join("Prism").is_dir() && std::fs::create_dir(&dest).is_ok(){
+            for name in ["preferences.txt","launches.tsv"]{
+                let _=std::fs::copy(base.join("Prism").join(name),dest.join(name));
+            }
+        }
     }
     preferences::load();
     packaged::start();

@@ -90,12 +90,12 @@ unsafe extern "system" fn window(h:H,m:u32,w:usize,l:H)->H {
 pub fn run(search:fn(&str)->Vec<(String,String)>) {
  unsafe {
     let module=GetModuleHandleW(std::ptr::null());
-    let name=wide("PrismLauncher");
+    let name=wide("PriloLauncher");
     let class=Class{style:0,proc:window,extra:0,window_extra:0,instance:module,icon:LoadIconW(module,1),cursor:LoadCursorW(0,32512),background:THEME.with(|t|t.brush),menu:std::ptr::null(),name:name.as_ptr()};
     assert_ne!(RegisterClassW(&class),0);
     let mut pointer=monitors::Pointer::new();
     let width=720.min(GetSystemMetrics(0)-24);
-    let h=CreateWindowExW(0x88,name.as_ptr(),wide("Prism").as_ptr(),0x82000000,(GetSystemMetrics(0)-width)/2,GetSystemMetrics(1)/5,width,76,0,0,module,null_mut());
+    let h=CreateWindowExW(0x88,name.as_ptr(),wide("Prilo").as_ptr(),0x82000000,(GetSystemMetrics(0)-width)/2,GetSystemMetrics(1)/5,width,76,0,0,module,null_mut());
     assert_ne!(h,0);
     let mut width=pointer.place(h,76);
     SetTimer(h,4,1000,0);
@@ -225,7 +225,7 @@ pub fn run(search:fn(&str)->Vec<(String,String)>) {
                 if let Some(value)=path.strip_prefix("pref:") {
                     let applied=if value.starts_with("startup-"){crate::settings::apply(value)}else{crate::preferences::apply(value,true)};
                     let label=if !applied{"Could not save preferences"}
-                        else if matches!(value,"light"|"dark"){"Theme saved. Reopen Prism to apply."}
+                        else if matches!(value,"light"|"dark"){"Theme saved. Reopen Prilo to apply."}
                         else if value.starts_with("startup-"){"Startup preference saved"}else {"Search engine saved"};
                     SendMessageW(status,12,0,wide(label).as_ptr() as H);
                     SendMessageW(edit,177,0,-1);
@@ -342,7 +342,7 @@ unsafe fn glass(h:H){
     if ptr!=0 {
         let set:unsafe extern "system" fn(H,u32,*const i32,u32)->i32=std::mem::transmute(ptr);
         set(h,33,&2,4);
-        let dark=i32::from(std::env::var("PRISM_THEME").as_deref()!=Ok("light"));
+        let dark=i32::from(std::env::var("PRILO_THEME").as_deref()!=Ok("light"));
         set(h,20,&dark,4);
         let extend=GetProcAddress(lib,b"DwmExtendFrameIntoClientArea\0".as_ptr());
         if extend!=0 && set(h,38,&3,4)>=0 {
@@ -377,7 +377,7 @@ unsafe fn font(size:i32,weight:i32,family:&str)->H {
 }
 impl Theme {
     unsafe fn new()->Self {
-        let light=std::env::var("PRISM_THEME").as_deref()==Ok("light");
+        let light=std::env::var("PRILO_THEME").as_deref()==Ok("light");
         let (surface,text,muted,accent,selected)=if light {
             (0,0x241811,0x504137,0x71533a,0xd86308)
         } else {

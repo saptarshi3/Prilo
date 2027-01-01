@@ -1,4 +1,5 @@
 #![windows_subsystem = "windows"]
+mod packaged;
 mod history;
 mod settings;
 
@@ -22,12 +23,18 @@ fn search(query:&str)->Vec<Row>{
     let kind=filter.to_ascii_lowercase();
     if matches!(kind.as_str(),"pdf"|"image"|"images"|"app"|"apps"|"file"|"files"|"web"){
         if kind=="web"{return extras::search(term).into_iter().filter(|(_,p)|p.starts_with("http")).collect();}
+        if matches!(kind.as_str(),"app"|"apps"){
+            let mut apps=packaged::lookup(term);
+            apps.extend(index::filtered(term,index::is_app));
+            history::rank(term,&mut apps);
+            return apps;
+        }
         return index::filtered(term,|path|{
             let ext=path.rsplit('.').next().unwrap_or("").to_ascii_lowercase();
             match kind.as_str(){
                 "pdf"=>ext=="pdf",
                 "image"|"images"=>matches!(ext.as_str(),"png"|"jpg"|"jpeg"|"gif"|"bmp"|"webp"|"heic"|"svg"|"avif"|"tiff"|"tif"),
-                "app"|"apps"=>index::is_app(path),
+
                 _=>!index::is_app(path)
             }
         });
@@ -36,6 +43,7 @@ fn search(query:&str)->Vec<Row>{
     if extra.first().is_some_and(|(_,p)|p.is_empty() || p.starts_with("http") && extra.len()==1 && q.contains("://")) || std::path::Path::new(q.trim_matches('"')).is_absolute(){return extra;}
     let (mut apps,files):(Vec<_>,Vec<_>)=index::search(q).into_iter().partition(|(_,path)|index::is_app(path));
     let mut results=catalog::lookup(q);
+    apps.extend(packaged::lookup(q));
     history::rank(q,&mut apps);
     apps.truncate(12);
     results.extend(apps);
@@ -58,6 +66,7 @@ fn main(){
         });
     }
     preferences::load();
+    packaged::start();
     index::start();
     ui::run(search);
 }

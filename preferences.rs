@@ -15,6 +15,7 @@ pub fn options(q:&str)->Vec<(String,String)>{
             (format!("{group}   ·   {name}"),format!("pref:{}",name.to_lowercase()))
         }).collect();
     rows.extend(crate::settings::options().into_iter().filter(|(title,_)|title.to_lowercase().contains(q)));
+    if "quit prism".contains(q){rows.push(("Quit Prism".into(),"pref:quit".into()));}
     rows
 }
 

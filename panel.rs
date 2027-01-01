@@ -25,12 +25,14 @@ unsafe fn shape(h:H){
 }
 
 fn category(path:&str)->&'static str{
+    if path.starts_with("shell:AppsFolder"){return "Applications";}
     if path.starts_with("http") || path.is_empty() || path.starts_with("pref:"){return "";}
     if path.starts_with("ms-settings:") || path.starts_with("shell:") || path.to_lowercase().contains("\\windows\\system32\\"){"System & Settings"}
     else if path.to_lowercase().ends_with(".lnk"){"Applications"}
     else {"Files & Folders"}
 }
 fn description<'a>(title:&str,path:&'a str)->String{
+    if path.starts_with("shell:AppsFolder"){return "Application".into();}
     if path.starts_with("http"){
         return if path.contains("/search?") || path.contains("duckduckgo.com/?") {
             let engine=if path.contains("bing.com/"){"Bing"}else if path.contains("duckduckgo.com/"){"DuckDuckGo"}else{"Google"};

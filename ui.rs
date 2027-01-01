@@ -206,6 +206,7 @@ pub fn run(search:fn(&str)->Vec<(String,String)>) {
         if enter || (msg.id==0x8001 && msg.w==0x20002) {
             let index=SendMessageW(list,0x188,0,0) as usize;
             if let Some((title,path))=rows.get(index){
+                if path=="pref:quit" {break;}
                 if let Some(value)=path.strip_prefix("pref:") {
                     let applied=if value.starts_with("startup-"){crate::settings::apply(value)}else{crate::preferences::apply(value,true)};
                     let label=if !applied{"Could not save preferences"}
@@ -226,8 +227,9 @@ pub fn run(search:fn(&str)->Vec<(String,String)>) {
         }
         if msg.id==256 {
             match msg.w {
-                81 if GetKeyState(17)<0 => {break;}
-                27 => {if hotkey {ShowWindow(h,0);} else {break;} continue;}
+                65 if GetKeyState(17)<0 => {SetFocus(edit);SendMessageW(edit,177,0,-1);continue;}
+                81 if GetKeyState(17)<0 => {ShowWindow(h,0);continue;}
+                27 => {ShowWindow(h,0);continue;}
                 33|34|38|40 => {
                     if rows.is_empty(){continue;}
                     let current=SendMessageW(list,0x188,0,0) as i32;

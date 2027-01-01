@@ -1,24 +1,24 @@
 //! Offline, same-dimension unit conversions for launcher queries.
 fn unit(name: &str) -> Option<(&'static str, f64, f64)> {
     Some(match name {
-        "mm" => ("length", 0.001, 0.0),
-        "cm" => ("length", 0.01, 0.0),
+        "mm" | "millimeter" | "millimeters" => ("length", 0.001, 0.0),
+        "cm" | "centimeter" | "centimeters" => ("length", 0.01, 0.0),
         "m" | "meter" | "meters" => ("length", 1.0, 0.0),
-        "km" => ("length", 1000.0, 0.0),
+        "km" | "kilometer" | "kilometers" => ("length", 1000.0, 0.0),
         "in" | "inch" | "inches" => ("length", 0.0254, 0.0),
         "ft" | "foot" | "feet" => ("length", 0.3048, 0.0),
-        "yd" | "yards" => ("length", 0.9144, 0.0),
+        "yd" | "yard" | "yards" => ("length", 0.9144, 0.0),
         "mi" | "mile" | "miles" => ("length", 1609.344, 0.0),
-        "g" => ("mass", 0.001, 0.0),
-        "kg" => ("mass", 1.0, 0.0),
-        "lb" | "lbs" | "pounds" => ("mass", 0.45359237, 0.0),
-        "oz" => ("mass", 0.028349523125, 0.0),
+        "g" | "gram" | "grams" => ("mass", 0.001, 0.0),
+        "kg" | "kilogram" | "kilograms" => ("mass", 1.0, 0.0),
+        "lb" | "pound" | "lbs" | "pounds" => ("mass", 0.45359237, 0.0),
+        "oz" | "ounce" | "ounces" => ("mass", 0.028349523125, 0.0),
         "c" | "°c" | "celsius" => ("temperature", 1.0, 0.0),
         "f" | "°f" | "fahrenheit" => ("temperature", 5.0 / 9.0, 32.0),
         "k" | "kelvin" => ("temperature", 1.0, 273.15),
-        "s" | "sec" | "seconds" => ("time", 1.0, 0.0),
-        "min" | "minutes" => ("time", 60.0, 0.0),
-        "h" | "hr" | "hours" => ("time", 3600.0, 0.0),
+        "s" | "second" | "sec" | "seconds" => ("time", 1.0, 0.0),
+        "min" | "minute" | "minutes" => ("time", 60.0, 0.0),
+        "h" | "hour" | "hr" | "hours" => ("time", 3600.0, 0.0),
         "days" | "day" => ("time", 86400.0, 0.0),
         "mph" => ("speed", 1.609344, 0.0),
         "km/h" | "kph" | "kmh" => ("speed", 1.0, 0.0),
@@ -27,7 +27,16 @@ fn unit(name: &str) -> Option<(&'static str, f64, f64)> {
 }
 
 pub fn convert(q: &str) -> Option<String> {
-    let text = q.trim().to_lowercase();
+    let normalized = q.trim().trim_end_matches('?').trim().to_lowercase().replace("metre", "meter");
+    let text = normalized.strip_prefix("convert").filter(|tail|tail.starts_with(char::is_whitespace)).unwrap_or(&normalized).trim_start();
+    let words = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
+    let expanded;
+    let text = if let Some((number,rest)) = text.split_once(char::is_whitespace) {
+        if let Some(value) = words.iter().position(|&word|word==number) {
+            expanded=format!("{value} {rest}");
+            expanded.as_str()
+        } else {text}
+    } else {text};
     let end = text.find(|ch: char| !ch.is_ascii_digit() && !matches!(ch, '+' | '-' | '.' | ','))?;
     let value = text[..end].replace(',', ".").parse::<f64>().ok()?;
     let mut tokens = text[end..].split_whitespace();
@@ -49,13 +58,22 @@ pub fn convert(q: &str) -> Option<String> {
     } else {
         format!("{result:.8}").trim_end_matches('0').trim_end_matches('.').to_owned()
     };
-    Some(format!("{number} {target}"))
+    let plural=if result.abs()!=1.0 && matches!(target,"meter"|"kilometer"|"centimeter"|"millimeter"|"gram"|"kilogram"|"mile"|"yard"|"pound"|"ounce"|"second"|"minute"|"hour"|"day"){"s"}else{""};
+    Some(format!("{number} {target}{plural}"))
 }
 
 #[cfg(test)]
 mod tests {
     use super::convert;
 
+    #[test]
+    fn natural_queries() {
+        assert_eq!(convert("convert one kilometer to meter").as_deref(),Some("1000 meters"));
+        assert_eq!(convert("Convert 1 kilometre to metres?").as_deref(),Some("1000 meters"));
+        assert_eq!(convert("two kilograms in grams").as_deref(),Some("2000 grams"));
+        assert_eq!(convert("convert one kilometer to seconds"),None);
+        assert_eq!(convert("1 km to m").as_deref(),Some("1000 m"));
+    }
     #[test]
     fn quantities() {
         assert_eq!(convert("2.5km in m").as_deref(), Some("2500 m"));

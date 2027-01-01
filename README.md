@@ -17,6 +17,8 @@ Prism is a portable **Windows x64 desktop search tool** written in Rust. Press *
 
 The first scan runs in the background. You can type immediately. The results refresh when the scan finishes. Windows transparency and animation settings affect the appearance of the panel.
 
+**Hide or quit?** Press **Ctrl + Q** or **Esc** to hide Prism. **Alt + Space** brings it back. To stop the process and release the shortcut, type `>quit` and press **Enter**.
+
 ## Try these searches
 
 | Type this | What you get |
@@ -28,11 +30,27 @@ The first scan runs in the background. You can type immediately. The results ref
 | `web: weather tomorrow` | A search in your default browser |
 | `aygıt yöneticisi` | Device Manager, using its Turkish name |
 | `(15+5)*3` | 60. Press Enter to copy it. |
+| `convert one kilometer to meter` | 1000 meters. Press Enter to copy it. |
+| `ChatGPT` or `apps: chatgpt` | Launch ChatGPT if it appears in your Windows Start Menu |
 | `10 km to mi` | A conversion to miles |
 | `C:\Windows` | Open the folder directly |
 | `>` | Themes, search engines and sign-in options |
 
 Prism searches names and paths you paste directly. To find a PDF, type part of its filename. Document text and image contents are outside the index.
+
+Windows packaged apps are discovered at startup using the built-in Windows PowerShell command `Get-StartApps`. Allow a few seconds for this list to load. Restart Prism after installing a packaged app. If Windows blocks PowerShell, file and shortcut search still work.
+
+## Performance on one Windows PC
+
+| Prism v0.1.1 · five launches | Observed result |
+|---|---:|
+| Entries indexed per launch | 340,781 |
+| Initial scan | 10.33–10.93 seconds |
+| RAM after indexing (process working set) | 21.2–22.0 MiB |
+| Median time to a changed result count | 119 ms |
+| Range across 30 observed changes | 95–153 ms |
+
+Run `./benchmark.ps1` in PowerShell after building with `./release.ps1`. It starts five fresh processes, waits for each scan to finish, samples memory after 600 ms, then submits eight queries per run. The timing includes the 90 ms typing delay and polling overhead. Only queries that changed the result count are timed. This measures a list update, not time to launch an app or finish rendering. The RAM figure excludes the temporary PowerShell process used during app discovery and does not represent peak use. Results depend on the machine, drives, filesystem cache and background activity.
 
 ## Keyboard shortcuts
 
@@ -43,7 +61,8 @@ Prism searches names and paths you paste directly. To find a PDF, type part of i
 | **Page Up** / **Page Down** | Move eight results |
 | **Enter** | Open the selection or copy an answer |
 | **Esc** | Hide the launcher |
-| **Ctrl + Q** | Quit while the search field has focus |
+| **Ctrl + A** | Select the entire query. Press Backspace to clear it. |
+| **Ctrl + Q** | Hide Prism and keep Alt + Space active |
 
 In extended mode, Prism opens on the display under the pointer. After three minutes without pointer movement, it prefers the built-in display and falls back to your primary screen. The panel centers within the available work area.
 
@@ -62,7 +81,7 @@ Type **>** to choose a light or dark theme, select Google, Bing or DuckDuckGo, o
 
 **A file is missing.** Wait for the first scan to finish, check the drive is connected, and search for a distinctive part of the filename. Up to 256 indexed matches are returned per query. Use a filter to narrow the list.
 
-**Updating or removing Prism.** Disable launch at sign-in under **>** before moving or deleting the executable. Quit with **Ctrl + Q**. Replace the executable to update, then re-enable sign-in if desired. To uninstall, delete the executable and optionally remove `%LOCALAPPDATA%\Prism` to clear the saved preferences and ranking.
+**Updating or removing Prism.** Disable launch at sign-in under **>** before moving or deleting the executable. Type **>quit** and press **Enter** to exit completely. Replace the executable to update, then re-enable sign-in if desired. To uninstall, delete the executable and optionally remove `%LOCALAPPDATA%\Prism` to clear the saved preferences and ranking.
 
 ## Build from source
 

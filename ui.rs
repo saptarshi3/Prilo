@@ -198,7 +198,7 @@ pub fn run(search:fn(&str)->Vec<(String,String)>) {
             let height=if rows.len()>8{512}else{height};
             SetWindowPos(list,0,10,76,width-20,height,4);
             SetWindowPos(status,0,22,77+height,width-44,22,4);
-            motion.resize(h,if rows.is_empty(){70}else{89+height});
+            motion.resize(h,if rows.is_empty(){70}else if rows.iter().any(|(_,path)|path.starts_with("pref:")){110+height}else{89+height});
             InvalidateRect(list,std::ptr::null(),0);
             update(rows.len());
             }
@@ -226,8 +226,26 @@ pub fn run(search:fn(&str)->Vec<(String,String)>) {
                     let applied=if value.starts_with("startup-"){crate::settings::apply(value)}else{crate::preferences::apply(value,true)};
                     let label=if !applied{"Could not save preferences"}
                         else if matches!(value,"light"|"dark"){"Theme saved. Reopen Prilo to apply."}
-                        else if value.starts_with("startup-"){"Startup preference saved"}else {"Search engine saved"};
+                        else if value.starts_with("startup-"){
+                            match (value,crate::settings::registered()){
+                                ("startup-on",Some(true))=>"Enabled: Prilo will launch at sign-in.",
+                                ("startup-off",Some(false))=>"Disabled: Prilo will not launch at sign-in.",
+                                _=>"Unable to verify startup. Check Windows Startup Apps."
+                            }
+                        }else {"Search engine saved"};
+                    if value.starts_with("startup-"){
+                        let action=if crate::settings::registered()==Some(true){"Launch at sign-in   (enabled)"}else{"Launch at sign-in"};
+                        if let Some(i)=rows.iter().position(|(_,p)|p=="pref:startup-on"){
+                            rows[i].0=format!("Startup   \u{b7}   {action}");
+                            let line=format!("{}\tpref:startup-on\t",rows[i].0);
+                            SendMessageW(list,0x182,i,0);
+                            SendMessageW(list,0x181,i,wide(&line).as_ptr() as H);
+                            SendMessageW(list,0x1a0,i,56);
+                            SendMessageW(list,0x186,index,0);
+                        }
+                    }
                     SendMessageW(status,12,0,wide(label).as_ptr() as H);
+                    SetFocus(edit);
                     SendMessageW(edit,177,0,-1);
                     continue;
                 }

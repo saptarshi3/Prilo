@@ -14,7 +14,7 @@ pub fn options(q:&str)->Vec<(String,String)>{
             let group=if matches!(*name,"Light"|"Dark"){"Theme"}else{"Search engine"};
             (format!("{group}   ·   {name}"),format!("pref:{}",name.to_lowercase()))
         }).collect();
-    rows.extend(crate::settings::options().into_iter().filter(|(title,_)|title.to_lowercase().contains(q)));
+    rows.extend(crate::settings::options().into_iter().filter(|(title,_)|crate::settings::matches_query(title,q)));
     if "quit prilo".contains(q){rows.push(("Quit Prilo".into(),"pref:quit".into()));}
     rows
 }

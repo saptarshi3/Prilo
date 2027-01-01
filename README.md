@@ -6,7 +6,7 @@ Prilo is a portable **Windows x64 desktop search tool** written in Rust. Press *
 
 **[Download Prilo.exe](https://github.com/saptarshi3/Prilo/releases/latest/download/Prilo.exe)**  ·  [All releases](https://github.com/saptarshi3/Prilo/releases)  ·  [Keyboard shortcuts](#keyboard-shortcuts)  ·  [Build from source](#build-from-source)
 
-**Project status:** Prilo is a personal, experimental Windows launcher. The v0.1.3 feature set is frozen. The software is supplied as is under the [MIT license](LICENSE). Only open files and shortcuts you trust, especially on removable drives. A single click can run an executable.
+**Project status:** Prilo is a personal, experimental Windows launcher. The feature set is frozen. Version 0.1.4 fixes the sign-in setting. The software is supplied as is under the [MIT license](LICENSE). Only open files and shortcuts you trust, especially on removable drives. A single click can run an executable.
 
 ## Upgrading from Prism
 
@@ -17,7 +17,7 @@ Type `>quit` and press Enter in your previous copy before starting Prilo. If you
 1. Open **Releases** and download **Prilo.exe** under **Assets**. The portable ZIP also includes the license. If you choose the ZIP, extract it first.
 2. Save the executable in a permanent folder, such as a Prilo folder under Documents. Double-click it. The release is unsigned. You can verify the file against the published checksum before running it.
 3. Type **display**, single-click **Display**, or select it with the arrow keys and press **Enter**. Windows opens its display settings.
-4. Bring Prilo back with **Alt + Space**. Type **>** and choose **Launch at sign-in** if you want it available after every restart.
+4. Bring Prilo back with **Alt + Space**. Type `>launch sign in` and click **Launch at sign-in** or press **Enter**. Look for **(enabled)** beside the result. If Windows still blocks startup, check **Settings > Apps > Startup**.
 
 <p align="center"><img src="assets/search.png" width="720" alt="Prilo displaying Windows settings, Display Color Calibration and a web search for display"></p>
 

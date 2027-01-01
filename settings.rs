@@ -9,13 +9,42 @@ const FILE_NOT_FOUND: i32 = 2;
 
 #[link(name = "advapi32")]
 extern "system" {
+    fn RegGetValueW(key:isize,sub:*const u16,name:*const u16,flags:u32,kind:*mut u32,data:*mut u16,bytes:*mut u32)->i32;
     fn RegSetKeyValueW(key: isize, sub: *const u16, name: *const u16, kind: u32, data: *const u16, bytes: u32) -> i32;
     fn RegDeleteKeyValueW(key: isize, sub: *const u16, name: *const u16) -> i32;
 }
 
+pub fn registered()->Option<bool>{
+    let sub:Vec<_>=RUN.encode_utf16().chain(Some(0)).collect();
+    let name:Vec<_>=NAME.encode_utf16().chain(Some(0)).collect();
+    let mut buf=[0u16;261];
+    let mut bytes=522u32;
+    let status=unsafe{RegGetValueW(USER,sub.as_ptr(),name.as_ptr(),2,std::ptr::null_mut(),buf.as_mut_ptr(),&mut bytes)};
+    match status {
+        FILE_NOT_FOUND=>Some(false),
+        0=>Some(std::env::current_exe().ok().is_some_and(|path|quoted(&path)==buf[..bytes as usize/2])),
+        _=>None
+    }
+}
+pub fn matches_query(title:&str,q:&str)->bool{
+    let lower=title.to_lowercase();
+    let words=lower.replace('-', " ");
+    q.split(|c:char|c.is_whitespace() || c=='-').all(|part|words.contains(if part=="launched"{"launch"}else{part}))
+}
+
+#[test]
+fn startup_queries(){
+    let title="Startup  - Launch at sign-in";
+    for q in ["launch sign in","launch at sign-in","launched sign in","startup"]{
+        assert!(matches_query(title,q));
+    }
+    assert!(!matches_query("Disable launch at sign-in","startup on"));
+}
+
 pub fn options() -> Vec<(String, String)> {
+    let active=if registered()==Some(true){"   (enabled)"}else{""};
     vec![
-        ("Startup   ·   Launch at sign-in".into(), "pref:startup-on".into()),
+        (format!("Startup   \u{b7}   Launch at sign-in{active}"), "pref:startup-on".into()),
         ("Startup   ·   Disable launch at sign-in".into(), "pref:startup-off".into()),
     ]
 }
